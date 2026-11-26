@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LEGENDS KICK — 페널티킥 & 프리킥 축구 게임</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;900&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ==================== 0. INTRO SCREEN ==================== -->
+    <section id="screen-intro" class="screen active">
+      <div class="intro-bg-fx">
+        <div class="intro-beam left"></div>
+        <div class="intro-beam right"></div>
+        <div class="intro-ring"></div>
+        <div class="intro-pitch-horizon"></div>
+      </div>
+
+      <div class="intro-container">
+        <div class="intro-crest">
+          <div class="crest-glow"></div>
+          <span class="crest-ball">⚽</span>
+        </div>
+
+        <div class="brand-badge intro-anim-1">🏆 STADIUM NIGHT SERIES</div>
+        <h1 class="intro-title intro-anim-2">LEGENDS <span>KICK</span></h1>
+        <p class="intro-subtitle intro-anim-3">
+          전설들의 발끝에서 펼쳐지는<br />
+          리얼 3D 드래그 페널티킥 &amp; 프리킥
+        </p>
+
+        <div class="intro-features intro-anim-4">
+          <div class="intro-feat">
+            <span>🌟</span>
+            <b>레전드 10인</b>
+            <small>실제 얼굴 &amp; 능력치</small>
+          </div>
+          <div class="intro-feat">
+            <span>🎯</span>
+            <b>5가지 구질</b>
+            <small>감아차기 · 무회전 · 칩슛</small>
+          </div>
+          <div class="intro-feat">
+            <span>🧤</span>
+            <b>리얼 골키퍼</b>
+            <small>다이빙 선방 &amp; 수비벽</small>
+          </div>
+        </div>
+
+        <button class="btn-intro-start intro-anim-5" id="btn-enter-game" type="button">
+          <span class="btn-shine"></span>
+          <span>⚽ 경기장 입장하기</span>
+          <span class="arrow">→</span>
+        </button>
+
+        <div class="intro-press-hint intro-anim-5">클릭 또는 Enter 키를 눌러 시작하세요</div>
+      </div>
+    </section>
+
+    <!-- ==================== 1. START SCREEN ==================== -->
+    <section id="screen-start" class="screen">
+      <div class="stadium-bg-fx">
+        <div class="floodlight left"></div>
+        <div class="floodlight right"></div>
+        <div class="pitch-glow"></div>
+      </div>
+
+      <div class="start-container">
+        <div class="brand-badge">⚽ STADIUM NIGHT MATCH</div>
+        <h1 class="game-title">LEGENDS <span>KICK</span></h1>
+        <p class="game-subtitle">전설의 키커들과 함께하는 리얼 드래그 페널티킥 &amp; 프리킥</p>
+
+        <div class="mode-grid">
+          <button class="mode-card" data-mode="penalty" id="btn-mode-penalty">
+            <div class="mode-card-glow"></div>
+            <div class="mode-icon">🥅</div>
+            <div class="mode-tag">11M 1:1 DUEL</div>
+            <h2>페널티킥</h2>
+            <p>골대의 좌·중·우와 높이를 자유롭게 조준해 골키퍼와의 1대1 승부를 펼치세요.</p>
+            <div class="mode-meta">
+              <span>👥 레전드 키커 5명</span>
+              <span>🎯 정밀 코너 조준</span>
+            </div>
+            <div class="mode-cta">페널티킥 시작 →</div>
+          </button>
+
+          <button class="mode-card" data-mode="freekick" id="btn-mode-freekick">
+            <div class="mode-card-glow"></div>
+            <div class="mode-icon">🌀</div>
+            <div class="mode-tag">22M CURVE &amp; WALL</div>
+            <h2>프리킥</h2>
+            <p>수비벽을 넘기는 환상적인 감아차기와 무회전 궤적으로 골망을 흔드세요.</p>
+            <div class="mode-meta">
+              <span>👥 레전드 키커 5명</span>
+              <span>🔥 커브 &amp; 궤적 컨트롤</span>
+            </div>
+            <div class="mode-cta">프리킥 시작 →</div>
+          </button>
+        </div>
+
+        <div class="how-to-strip">
+          <span>🖱️ 마우스 / 👆 모바일 터치 지원</span>
+          <span class="dot">•</span>
+          <span>공을 누른 채 드래그하여 방향과 세기를 조절하고 손을 떼면 슛!</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. PLAYER SELECT SCREEN ==================== -->
+    <section id="screen-select" class="screen">
+      <div class="select-header">
+        <button class="btn-icon-text" id="btn-back-start">← 모드 선택</button>
+        <div class="select-title-wrap">
+          <span class="mode-pill" id="select-mode-pill">페널티킥</span>
+          <h2 id="select-heading">키커를 선택하세요</h2>
+        </div>
+        <div class="header-spacer"></div>
+      </div>
+
+      <div class="player-grid" id="player-grid">
+        <!-- Populated dynamically by js/game.js -->
+      </div>
+
+      <div class="select-footer" id="select-footer">
+        <div class="selected-preview" id="selected-preview">
+          <img id="preview-avatar" src="" alt="선택된 선수" />
+          <div class="preview-info">
+            <div class="preview-name" id="preview-name">선수를 선택하세요</div>
+            <div class="preview-trait" id="preview-trait">카드를 클릭하면 능력치를 확인하고 경기를 시작할 수 있습니다.</div>
+          </div>
+        </div>
+        <button class="btn-primary btn-kickoff" id="btn-start-match" disabled>
+          ⚽ 경기 시작하기
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. MATCH SCREEN ==================== -->
+    <section id="screen-game" class="screen">
+      <!-- Top Broadcast HUD -->
+      <header class="match-hud">
+        <div class="hud-player">
+          <div class="hud-avatar-wrap">
+            <img id="hud-player-img" src="" alt="선수 얼굴" />
+          </div>
+          <div class="hud-player-details">
+            <div class="hud-player-top">
+              <span class="hud-mode-badge" id="hud-mode-badge">페널티킥</span>
+              <span class="hud-player-name" id="hud-player-name">선수 이름</span>
+            </div>
+            <div class="hud-stats-row">
+              <span class="stat-chip acc">정확도 <b id="hud-stat-acc">90</b></span>
+              <span class="stat-chip pow">파워 <b id="hud-stat-pow">90</b></span>
+              <span class="stat-chip cur">커브 <b id="hud-stat-cur">90</b></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-scoreboard">
+          <div class="score-cell">
+            <span class="score-label">득점</span>
+            <span class="score-val accent" id="score-goals">0</span>
+          </div>
+          <div class="score-divider">/</div>
+          <div class="score-cell">
+            <span class="score-label">시도</span>
+            <span class="score-val" id="score-attempts">0</span>
+          </div>
+          <div class="score-sep"></div>
+          <div class="score-cell">
+            <span class="score-label">연속 골</span>
+            <span class="score-val gold" id="score-streak">0</span>
+          </div>
+        </div>
+
+        <div class="hud-actions">
+          <button class="hud-btn" id="btn-toggle-sound" title="사운드 켜기/끄기">🔊</button>
+          <button class="hud-btn" id="btn-hud-select" title="선수 선택">👤 선수</button>
+          <button class="hud-btn" id="btn-hud-home" title="시작 화면">🏠</button>
+        </div>
+      </header>
+
+      <!-- Main Interactive Canvas Area -->
+      <div class="canvas-stage" id="canvas-stage">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Live Drag Aiming Indicator -->
+        <div class="aim-telemetry hidden" id="aim-telemetry">
+          <div class="telemetry-row">
+            <span class="t-label">슈팅 파워</span>
+            <div class="power-bar-track">
+              <div class="power-bar-fill" id="power-bar-fill"></div>
+            </div>
+            <span class="t-val"  id="power-val">0%</span>
+          </div>
+          <div class="telemetry-pills">
+            <span class="t-pill shot-pill" id="aim-shot-pill">⚡ 인스텝 슛</span>
+            <span class="t-pill" id="aim-dir-pill">중앙</span>
+            <span class="t-pill" id="aim-height-pill">중간 높이</span>
+            <span class="t-pill curve-pill hidden" id="aim-curve-pill">커브</span>
+          </div>
+        </div>
+
+        <!-- Shot Type Selector Bar -->
+        <div class="shot-type-bar" id="shot-type-bar" role="radiogroup" aria-label="슛 구질 선택">
+          <button type="button" class="shot-chip active" data-shot="instep" title="강하고 직선적인 슛">
+            <span class="chip-icon">⚡</span>
+            <span class="chip-name">인스텝 슛</span>
+          </button>
+          <button type="button" class="shot-chip" data-shot="inside_curl" title="공이 좌우로 휘어지는 슛">
+            <span class="chip-icon">🌀</span>
+            <span class="chip-name">인사이드 감아차기</span>
+          </button>
+          <button type="button" class="shot-chip" data-shot="knuckle" title="공이 흔들리면서 불규칙하게 움직이는 슛">
+            <span class="chip-icon">🌊</span>
+            <span class="chip-name">무회전 슛</span>
+          </button>
+          <button type="button" class="shot-chip" data-shot="chip" title="공을 높이 띄워 골키퍼를 넘기는 슛">
+            <span class="chip-icon">🎈</span>
+            <span class="chip-name">칩슛</span>
+          </button>
+          <button type="button" class="shot-chip" data-shot="power_drive" title="낮거나 높은 코스로 빠르게 날아가는 슛">
+            <span class="chip-icon">🔥</span>
+            <span class="chip-name">강한 직선 슛</span>
+          </button>
+        </div>
+
+        <!-- First-shot instruction banner -->
+        <div class="drag-hint" id="drag-hint">
+          <span class="hint-pulse">⚽</span>
+          <span id="drag-hint-text">공을 누른 상태로 골대 방향으로 드래그해서 슛하세요!</span>
+        </div>
+
+        <!-- Post-Shot Result Overlay -->
+        <div class="result-overlay hidden" id="result-overlay">
+          <div class="result-card" id="result-card">
+            <div class="result-badge" id="result-badge">⚽ GOAL!</div>
+            <h2 class="result-title" id="result-title">골!</h2>
+            <p class="result-desc" id="result-desc">완벽한 코스로 골망을 흔들었습니다!</p>
+
+            <div class="result-metrics">
+              <div class="metric-box">
+                <span class="m-label">슈팅 속도</span>
+                <span class="m-val" id="res-speed">108 km/h</span>
+              </div>
+              <div class="metric-box">
+                <span class="m-label">선택 구질</span>
+                <span class="m-val" id="res-shot-type">인스텝 슛</span>
+              </div>
+              <div class="metric-box">
+                <span class="m-label">조준 코스</span>
+                <span class="m-val" id="res-zone">좌측 상단</span>
+              </div>
+            </div>
+
+            <div class="result-buttons">
+              <button class="btn-primary btn-retry-full" id="btn-retry-shot">🔄 다시 차기</button>
+              <button class="btn-secondary" id="btn-return-select">👥 선수 선택</button>
+              <button class="btn-secondary" id="btn-return-home">🏠 홈</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>
